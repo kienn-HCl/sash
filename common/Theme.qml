@@ -30,7 +30,7 @@ QtObject {
             label: "カフェオレ",
             background: "#e8dccb", surface: "#f1e7d9", surfaceVariant: "#dccab3", outline: "#c6ae92",
             text: "#4b3b2d", textDim: "#6f5a46",
-            primary: "#9c6b47", onPrimary: "#fff7ee", secondary: "#7c8c68", onSecondary: "#f6f8f1",
+            primary: "#9c6b47", onPrimary: "#fff7ee", secondary: "#66764f", onSecondary: "#f6f8f1",
             danger: "#c0504d"
         },
         forest: {

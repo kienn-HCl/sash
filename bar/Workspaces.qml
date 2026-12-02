@@ -27,7 +27,8 @@ Column {
                 anchors.centerIn: parent
                 text: modelData.index + 1
                 font.pixelSize: Theme.fontSmall
-                color: modelData.active ? Theme.onPrimary : modelData.empty ? Theme.textDim : Theme.onSecondary
+                // Empty workspaces differ by their fill; their number stays fully readable.
+                color: modelData.active ? Theme.onPrimary : modelData.empty ? Theme.text : Theme.onSecondary
             }
             MouseArea {
                 anchors.fill: parent
