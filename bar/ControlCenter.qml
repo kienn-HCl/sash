@@ -22,8 +22,19 @@ PopupWindow {
     onDismissed: visible = false
 
     readonly property var pages: [
-        { id: "calendar", icon: Icons.calendar, title: "カレンダー" }
+        { id: "calendar", icon: Icons.calendar, title: "カレンダー" },
+        { id: "theme", icon: Icons.palette, title: "テーマ" }
     ]
+
+    // Open on a given page; if it is already showing that page, close.
+    function show(name) {
+        if (visible && page === name) {
+            visible = false
+            return
+        }
+        page = name
+        visible = true
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -84,6 +95,14 @@ PopupWindow {
             width: parent.width - x - 12
             height: parent.height - y - 12
             active: center.visible
+        }
+
+        ThemePage {
+            visible: center.page === "theme"
+            x: rail.x + rail.width + 12
+            y: 56
+            width: parent.width - x - 12
+            height: parent.height - y - 12
         }
     }
 }

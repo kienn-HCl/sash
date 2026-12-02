@@ -43,7 +43,7 @@ ShellRoot {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: Math.max(topSection.y + topSection.height + 12,
                             Math.min((panel.height - height) / 2, bottomSection.y - height - 12))
-                onClicked: controlCenter.visible = !controlCenter.visible
+                onClicked: controlCenter.show("calendar")
             }
 
             Column {
@@ -58,7 +58,7 @@ ShellRoot {
                 }
                 BarButton {
                     icon: Icons.palette
-                    onClicked: Theme.nextTheme()
+                    onClicked: controlCenter.show("theme")
                 }
                 BarButton {
                     icon: !Network.connected ? Icons.wifiOff
@@ -103,7 +103,8 @@ ShellRoot {
             // winqc ipc call bar controlCenter  (other monitors: bar-<n>)
             IpcHandler {
                 target: panel.modelData.primary ? "bar" : "bar-" + Screens.all.indexOf(panel.modelData)
-                function controlCenter() { controlCenter.visible = !controlCenter.visible }
+                function controlCenter() { controlCenter.show("calendar") }
+                function theme() { controlCenter.show("theme") }
             }
         }
     }
