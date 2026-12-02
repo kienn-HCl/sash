@@ -1,19 +1,21 @@
 # sash
 
-winq (Windows 向けの宣言的シェル基盤) で作った、Windows 向けのバーとランチャー。
+winq (Windows 向けの宣言的シェル基盤) で作った、Windows 向けの縦バーとランチャー。
 
-- **バー** (左端の縦バー。`common/Theme.qml` で上端の横バーにもできる)
-  - ワークスペース (emakiWM。クリックで移動)
-  - 前面ウィンドウのタイトル
-  - トレイアイコン (左クリック・右クリックでアプリへ)
-  - 音量 (クリックでミュート、ホイールで調整)・ネットワーク・バッテリー
-  - スリープ防止の切り替え (☕)
-  - 時計
-- **ランチャー**: アプリと emakiWM のウィンドウを一緒に検索する。ローマ字でかなに一致し (`memo` → メモ帳)、よく使うものが上に来る
+- **縦バー** (左端)
+  - 上: CPU 使用率、再生中のメディア (ジャケット・再生位置)、ワークスペース (emakiWM。クリックで移動)
+  - 中央: 時計 (クリックでコントロールセンター)
+  - 下: スリープ防止、配色の切り替え、ネットワーク、Bluetooth、音量 (クリックでミュート、ホイールで調整)、
+    バッテリー、トレイアイコン、検索 (ランチャー)
+- **コントロールセンター**: カレンダー
+- **ランチャー**: アプリと emakiWM のウィンドウを一緒に検索する。ローマ字でかなに一致し (`memo` → メモ帳)、
+  よく使うものが上に来る
+- **配色のプリセット**: ダーク・カフェオレ・フォレスト・ナイト・ノルド・グルーヴボックス (バーのパレットのボタンで切り替え。
+  選んだものは保存される)
 
 ## 必要なもの
 
-- winq 0.1.0 以降
+- winq 0.2.0 以降 (`FileView`・`SystemStats` を使う。それまでは winq の main ブランチ)
 - emakiWM 0.5.0 以降 (ワークスペースの表示と移動、ランチャーのウィンドウ候補。なくてもバーとランチャーは動く)
 - タスクバーを自動的に隠すには、タスクバーが画面下部にあること (Windows 11 の制限)
 
@@ -42,6 +44,7 @@ startup = ["winq"]                                    # emakiWM と一緒に起�
 
 [keybinds]
 "$mod+d" = "spawn winqcw ipc call launcher toggle"   # ランチャーを開く
+"$mod+c" = "spawn winqcw ipc call bar controlCenter" # コントロールセンターを開く
 ```
 
 キーバインドからは `winqcw` (コンソールを作らない版) を使う。
@@ -49,10 +52,19 @@ startup = ["winq"]                                    # emakiWM と一緒に起�
 ## 構成
 
 ```
-shell.qml           Bar と Launcher を置く
-bar/Bar.qml         バー
+shell.qml               Bar と Launcher を置く
+bar/
+  Bar.qml               縦バー
+  BarButton.qml         アイコン + 小さな文字のボタン
+  CpuWidget.qml  MediaWidget.qml  Workspaces.qml  ClockWidget.qml  Tray.qml
+  ControlCenter.qml     コントロールセンター (左のレールでページを切り替える)
+  CalendarPage.qml
 launcher/Launcher.qml
-common/Theme.qml    色・大きさ・縦横の切り替え (見た目はここで変える)
+common/
+  Theme.qml             配色のプリセット・大きさ (見た目はここで変える)
+  Icons.qml             アイコンを名前で引く (Phosphor Icons)
+  Icon.qml
+  fonts/                Phosphor Icons のフォントとライセンス
 ```
 
 書き方は winq のガイド (`docs/GUIDE.md`) を参照。
@@ -60,3 +72,6 @@ common/Theme.qml    色・大きさ・縦横の切り替え (見た目はここ�
 ## ライセンス
 
 MIT — [LICENSE](LICENSE)
+
+アイコンは [Phosphor Icons](https://phosphoricons.com/) (MIT、`common/fonts/LICENSE-Phosphor.txt`)。
+配色のプリセットの一部は Everforest・Tokyo Night・Nord・Gruvbox (いずれも MIT) を参考にした。

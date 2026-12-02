@@ -5,6 +5,6 @@ import "bar"
 import "launcher"
 
 ShellRoot {
-    Bar {}
-    Launcher {}
+    Bar { onLauncherRequested: launcher.toggle() }
+    Launcher { id: launcher }
 }

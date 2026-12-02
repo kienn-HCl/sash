@@ -73,9 +73,11 @@ ShellRoot {
         }
     }
 
+    function toggle() { launcher.visible ? launcher.hide() : root.open() }
+
     IpcHandler {
         target: "launcher"
-        function toggle() { launcher.visible ? launcher.hide() : root.open() }
+        function toggle() { root.toggle() }
         function show() { root.open() }
         function hide() { launcher.hide() }
     }
