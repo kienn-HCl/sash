@@ -1,7 +1,7 @@
 // The vertical bar along the left edge, on every monitor.
 //   top:    CPU, now playing, workspaces
 //   middle: clock (click: control center)
-//   bottom: keep awake, color theme, network, Bluetooth, volume, battery, tray, search
+//   bottom: keep awake, network, Bluetooth, volume, battery, tray, search
 import QtQuick
 import Winq
 import Winq.Services.Audio
@@ -55,10 +55,6 @@ ShellRoot {
                     icon: Icons.coffee
                     active: Power.keepAwake
                     onClicked: Power.keepAwake = !Power.keepAwake
-                }
-                BarButton {
-                    icon: Icons.palette
-                    onClicked: controlCenter.show("theme")
                 }
                 BarButton {
                     icon: !Network.connected ? Icons.wifiOff
