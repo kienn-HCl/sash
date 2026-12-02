@@ -36,9 +36,12 @@ Slider {
         border.width: 2
     }
 
+    // increase() / decrease() keep the owner's `value` binding (assigning it would break it).
     WheelHandler {
+        enabled: slider.stepSize > 0   // not for the media seek bar
         onWheel: e => {
-            slider.value = Math.max(0, Math.min(1, slider.value + (e.angleDelta.y > 0 ? 0.02 : -0.02)))
+            for (let i = 0; i < 2; ++i)
+                e.angleDelta.y > 0 ? slider.increase() : slider.decrease()
             slider.moved()
         }
     }

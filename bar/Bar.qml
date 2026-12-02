@@ -41,7 +41,10 @@ ShellRoot {
                 anchors { top: parent.top; topMargin: 8 }
                 spacing: 12
                 CpuWidget {}
-                MediaWidget {}
+                MediaWidget {
+                    id: mediaWidget
+                    onPageRequested: controlCenter.show("media", mediaWidget)
+                }
                 Workspaces { screen: panel.modelData }
             }
 
@@ -136,6 +139,7 @@ ShellRoot {
                 target: panel.modelData.primary ? "bar" : "bar-" + Screens.all.indexOf(panel.modelData)
                 function controlCenter() { controlCenter.show("calendar") }
                 function theme() { controlCenter.show("theme") }
+                function media() { controlCenter.show("media", mediaWidget) }
                 function audio() { controlCenter.show("audio", volumeButton) }
                 function network() { controlCenter.show("network", networkButton) }
                 function battery() { controlCenter.show("battery", batteryButton) }

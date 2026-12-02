@@ -1,5 +1,5 @@
-// Now playing: round cover art (click: play/pause, right click: next) and a thin vertical
-// progress bar.
+// Now playing: round cover art (click: the media page, right click: play/pause, middle click:
+// next) and a thin vertical progress bar.
 import QtQuick
 import QtQuick.Effects
 import Winq.Services.Media
@@ -7,6 +7,7 @@ import "../common"
 
 Column {
     id: media
+    signal pageRequested()
     visible: Media.available
     spacing: 8
     width: Theme.barWidth
@@ -49,8 +50,15 @@ Column {
         }
         MouseArea {
             anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onClicked: m => m.button === Qt.RightButton ? Media.next() : Media.playPause()
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+            onClicked: m => {
+                if (m.button === Qt.RightButton)
+                    Media.playPause()
+                else if (m.button === Qt.MiddleButton)
+                    Media.next()
+                else
+                    media.pageRequested()
+            }
         }
     }
 

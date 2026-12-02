@@ -64,4 +64,6 @@ QtObject {
     readonly property string rocket: "\ue3fc"
     readonly property string scales: "\ue750"
     readonly property string plug: "\ue946"
+    readonly property string skipBack: "\ue5a4"
+    readonly property string skipForward: "\ue5a6"
 }

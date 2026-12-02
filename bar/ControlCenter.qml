@@ -13,6 +13,7 @@ AttachedPanel {
     panelHeight: 440
 
     readonly property var pages: [
+        { id: "media", icon: Icons.music, title: "メディア" },
         { id: "audio", icon: Icons.speakerHigh, title: "音声" },
         { id: "network", icon: Icons.wifiHigh, title: "ネットワーク" },
         { id: "battery", icon: Icons.batteryHigh, title: "バッテリー" },
@@ -97,6 +98,15 @@ AttachedPanel {
 
         AudioPage {
             visible: center.page === "audio"
+            x: rail.x + rail.width + 12
+            y: 56
+            width: parent.width - x - 12
+            height: parent.height - y - 12
+        }
+
+        MediaPage {
+            visible: center.page === "media"
+            active: center.visible && visible
             x: rail.x + rail.width + 12
             y: 56
             width: parent.width - x - 12
