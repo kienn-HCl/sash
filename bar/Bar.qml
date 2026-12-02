@@ -78,9 +78,16 @@ ShellRoot {
                     onClicked: Bluetooth.openSettings()
                 }
                 BarButton {
+                    id: volumeButton
                     icon: Audio.sink.muted ? Icons.speakerMuted : Audio.sink.volume > 0.6 ? Icons.speakerHigh : Audio.sink.volume > 0.2 ? Icons.speakerLow : Icons.speakerNone
                     label: Math.round(Audio.sink.volume * 100)
-                    onClicked: Audio.sink.muted = !Audio.sink.muted
+                    // Left: the audio page; right: mute.
+                    onClicked: m => {
+                        if (m.button === Qt.RightButton)
+                            Audio.sink.muted = !Audio.sink.muted
+                        else
+                            controlCenter.show("audio", volumeButton)
+                    }
                     onScrolled: w => Audio.sink.volume += w.angleDelta.y > 0 ? 0.02 : -0.02
                 }
                 BarButton {
@@ -116,7 +123,7 @@ ShellRoot {
 
             ControlCenter {
                 id: controlCenter
-                anchorItem: clockRow
+                homeItem: clockRow
                 boundsItem: attachBounds
             }
 
@@ -125,6 +132,7 @@ ShellRoot {
                 target: panel.modelData.primary ? "bar" : "bar-" + Screens.all.indexOf(panel.modelData)
                 function controlCenter() { controlCenter.show("calendar") }
                 function theme() { controlCenter.show("theme") }
+                function audio() { controlCenter.show("audio", volumeButton) }
             }
         }
     }

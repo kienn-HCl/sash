@@ -51,4 +51,7 @@ QtObject {
     readonly property string weather: ""
     readonly property string microphone: ""
     readonly property string microphoneOff: ""
+    readonly property string dotsVertical: "\ue208"
+    readonly property string check: "\ue182"
+    readonly property string appWindow: "\ue5da"
 }
