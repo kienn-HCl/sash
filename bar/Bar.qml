@@ -49,11 +49,11 @@ ShellRoot {
             Column {
                 id: bottomSection
                 anchors { bottom: parent.bottom; bottomMargin: 8 }
-                spacing: 4
+                spacing: 2
 
                 BarButton {
                     icon: Icons.coffee
-                    iconColor: Power.keepAwake ? Theme.primary : Theme.textDim
+                    active: Power.keepAwake
                     onClicked: Power.keepAwake = !Power.keepAwake
                 }
                 BarButton {
