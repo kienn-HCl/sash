@@ -1,6 +1,7 @@
 // The control center: grows out of the bar next to the clock (see AttachedPanel).
 import QtQuick
 import Winq
+import Winq.Services.Power
 import "../common"
 
 AttachedPanel {
@@ -13,6 +14,8 @@ AttachedPanel {
 
     readonly property var pages: [
         { id: "audio", icon: Icons.speakerHigh, title: "音声" },
+        { id: "network", icon: Icons.wifiHigh, title: "ネットワーク" },
+        { id: "battery", icon: Icons.batteryHigh, title: "バッテリー" },
         { id: "calendar", icon: Icons.calendar, title: "カレンダー" },
         { id: "theme", icon: Icons.palette, title: "テーマ" }
     ]
@@ -49,7 +52,8 @@ AttachedPanel {
                 anchors { top: parent.top; topMargin: 8; horizontalCenter: parent.horizontalCenter }
                 spacing: 6
                 Repeater {
-                    model: center.pages
+                    // No battery page on desktops.
+                    model: center.pages.filter(p => p.id !== "battery" || Power.hasBattery)
                     Rectangle {
                         required property var modelData
                         width: 32; height: 32; radius: 8
@@ -93,6 +97,24 @@ AttachedPanel {
 
         AudioPage {
             visible: center.page === "audio"
+            x: rail.x + rail.width + 12
+            y: 56
+            width: parent.width - x - 12
+            height: parent.height - y - 12
+        }
+
+        NetworkPage {
+            visible: center.page === "network"
+            active: center.visible && visible
+            x: rail.x + rail.width + 12
+            y: 56
+            width: parent.width - x - 12
+            height: parent.height - y - 12
+        }
+
+        BatteryPage {
+            visible: center.page === "battery"
+            active: center.visible && visible
             x: rail.x + rail.width + 12
             y: 56
             width: parent.width - x - 12

@@ -65,11 +65,13 @@ ShellRoot {
                     onClicked: Power.keepAwake = !Power.keepAwake
                 }
                 BarButton {
+                    id: networkButton
                     icon: !Network.connected ? Icons.wifiOff
                         : Network.type === "wifi" ? (Network.signalBars >= 4 ? Icons.wifiHigh : Network.signalBars >= 2 ? Icons.wifiMedium : Icons.wifiLow)
                         : Icons.network
                     label: Network.type === "ethernet" ? Network.name.slice(0, 4) : ""
                     iconColor: Network.connected ? Theme.text : Theme.danger
+                    onClicked: controlCenter.show("network", networkButton)
                 }
                 BarButton {
                     visible: Bluetooth.available
@@ -91,11 +93,13 @@ ShellRoot {
                     onScrolled: w => Audio.sink.volume += w.angleDelta.y > 0 ? 0.02 : -0.02
                 }
                 BarButton {
+                    id: batteryButton
                     visible: Power.hasBattery
                     icon: Power.charging ? Icons.batteryCharging : Power.percent > 80 ? Icons.batteryFull : Power.percent > 55 ? Icons.batteryHigh
                         : Power.percent > 30 ? Icons.batteryMedium : Power.percent > 10 ? Icons.batteryLow : Icons.batteryEmpty
                     label: Power.percent + "%"
                     iconColor: Power.percent <= 15 && !Power.pluggedIn ? Theme.danger : Theme.text
+                    onClicked: controlCenter.show("battery", batteryButton)
                 }
                 Tray { attachBounds: attachBounds }
                 BarButton {
@@ -133,6 +137,8 @@ ShellRoot {
                 function controlCenter() { controlCenter.show("calendar") }
                 function theme() { controlCenter.show("theme") }
                 function audio() { controlCenter.show("audio", volumeButton) }
+                function network() { controlCenter.show("network", networkButton) }
+                function battery() { controlCenter.show("battery", batteryButton) }
             }
         }
     }
