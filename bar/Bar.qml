@@ -24,9 +24,17 @@ ShellRoot {
             required property ShellScreen modelData
             screen: modelData
             anchors { left: true; top: true; bottom: true }
+            margins { left: Theme.barMargin; top: Theme.barMargin; bottom: Theme.barMargin }
             implicitWidth: Theme.barWidth
-            exclusiveZone: Theme.barWidth
-            color: Theme.background
+            exclusiveZone: Theme.barWidth   // reserved from the screen edge: margin + this
+            color: "transparent"
+
+            // The bar itself: a rounded slab floating off the edges.
+            Rectangle {
+                anchors.fill: parent
+                radius: Theme.barMargin > 0 ? Theme.radius : 0
+                color: Theme.background
+            }
 
             Column {
                 id: topSection
@@ -82,16 +90,34 @@ ShellRoot {
                     label: Power.percent + "%"
                     iconColor: Power.percent <= 15 && !Power.pluggedIn ? Theme.danger : Theme.text
                 }
-                Tray {}
+                Tray { attachBounds: attachBounds }
                 BarButton {
                     icon: Icons.search
                     onClicked: root.launcherRequested()
                 }
             }
 
+            // Panels attached to the bar must join it along the straight part of its edge (between
+            // the rounded corners) and may extend to the right.
+            Item {
+                id: attachBounds
+                y: Theme.barMargin > 0 ? Theme.radius : 0
+                width: 10000
+                height: parent.height - 2 * y
+            }
+
+            // Where the control center attaches: the bar's right edge, level with the clock.
+            Item {
+                id: clockRow
+                width: parent.width
+                y: clock.y
+                height: clock.height
+            }
+
             ControlCenter {
                 id: controlCenter
-                anchorItem: clock
+                anchorItem: clockRow
+                boundsItem: attachBounds
             }
 
             // winqc ipc call bar controlCenter  (other monitors: bar-<n>)

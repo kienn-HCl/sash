@@ -30,7 +30,7 @@ Item {
 
         Text {
             x: 14; y: 12
-            text: clock.date.toLocaleDateString(page.locale, "dddd, MM/dd/yyyy")
+            text: clock.date.toLocaleDateString(page.locale, "dddd, yyyy/MM/dd")
             color: Theme.secondary
             font.pixelSize: Theme.fontNormal + 1
         }

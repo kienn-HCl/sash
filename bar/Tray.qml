@@ -1,5 +1,5 @@
-// Tray icons, tucked away like the taskbar's overflow: a ">" button opens a popup to the right
-// of the bar with the icons in a grid. Left click activates an app (and closes the popup),
+// Tray icons, tucked away like the taskbar's overflow: a ">" button opens a panel attached to the
+// right edge of the bar with the icons in a grid. Left click activates an app (and closes it),
 // right click opens the app's menu.
 import QtQuick
 import Winq
@@ -9,12 +9,13 @@ import "../common"
 
 BarButton {
     id: trayButton
+    property Item attachBounds
     icon: Icons.caretRight
     active: popup.visible
     visible: SystemTray.items.length > 0
     onClicked: popup.visible = !popup.visible
 
-    PopupWindow {
+    AttachedPanel {
         id: popup
         readonly property int columns: Math.min(6, Math.max(1, SystemTray.items.length))
         // After a right click the app shows its menu and takes the focus, which would dismiss the
@@ -32,15 +33,11 @@ BarButton {
             visible = false
         }
 
-        anchor.item: trayButton
-        anchor.edges: Edges.Right
-        anchor.gravity: Edges.Right
-        anchor.margin: 10
-        implicitWidth: grid.implicitWidth + 20
-        implicitHeight: grid.implicitHeight + 20
-        grabFocus: true
-        color: "transparent"
-        onDismissed: if (menuOwner === "") visible = false
+        anchorItem: trayButton
+        boundsItem: trayButton.attachBounds
+        panelWidth: grid.implicitWidth + 24
+        panelHeight: grid.implicitHeight + 24
+        keepOpen: menuOwner !== ""
         onVisibleChanged: if (!visible) menuOwner = ""
 
         Connections {
@@ -50,11 +47,8 @@ BarButton {
         }
         Timer { id: menuGrace; interval: 850; onTriggered: popup.evaluateMenu() }
 
-        Rectangle {
+        Item {
             anchors.fill: parent
-            radius: 12
-            color: Theme.surface
-            border.color: Theme.outline
 
             Grid {
                 id: grid

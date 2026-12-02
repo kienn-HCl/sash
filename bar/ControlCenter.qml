@@ -1,25 +1,15 @@
-// Panel that opens to the right of the bar. Pages are listed in the side rail; for now only the
-// calendar exists (media, weather etc. come later).
+// The control center: grows out of the bar next to the clock (see AttachedPanel).
 import QtQuick
-import QtQuick.Controls.Basic
 import Winq
 import "../common"
 
-PopupWindow {
+AttachedPanel {
     id: center
 
-    property Item anchorItem
     property string page: "calendar"
 
-    anchor.item: anchorItem
-    anchor.edges: Edges.Right
-    anchor.gravity: Edges.Right
-    anchor.margin: 10
-    implicitWidth: 600
-    implicitHeight: 440
-    grabFocus: true
-    color: "transparent"
-    onDismissed: visible = false
+    panelWidth: 600
+    panelHeight: 440
 
     readonly property var pages: [
         { id: "calendar", icon: Icons.calendar, title: "カレンダー" },
@@ -36,11 +26,8 @@ PopupWindow {
         visible = true
     }
 
-    Rectangle {
+    Item {
         anchors.fill: parent
-        radius: 14
-        color: Theme.surface
-        border.color: Theme.outline
 
         // Side rail
         Rectangle {

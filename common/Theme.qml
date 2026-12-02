@@ -97,6 +97,8 @@ QtObject {
 
     // Sizes
     readonly property int barWidth: 40
+    readonly property int barMargin: 6       // gap between the bar and the screen edges (0: flush)
+    readonly property int attachRadius: 14   // the curves where a panel joins the bar
     readonly property int iconSize: 18
     readonly property int radius: 12
     readonly property int fontSmall: 11
