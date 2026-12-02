@@ -82,9 +82,7 @@ ShellRoot {
                     label: Power.percent + "%"
                     iconColor: Power.percent <= 15 && !Power.pluggedIn ? Theme.danger : Theme.text
                 }
-                Item { width: 1; height: 4 }
                 Tray {}
-                Item { width: 1; height: 4 }
                 BarButton {
                     icon: Icons.search
                     onClicked: root.launcherRequested()
