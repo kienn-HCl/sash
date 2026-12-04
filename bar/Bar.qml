@@ -139,6 +139,7 @@ ShellRoot {
                 target: panel.modelData.primary ? "bar" : "bar-" + Screens.all.indexOf(panel.modelData)
                 function controlCenter() { controlCenter.show("calendar") }
                 function theme() { controlCenter.show("theme") }
+                function weather() { controlCenter.show("weather") }
                 function media() { controlCenter.show("media", mediaWidget) }
                 function audio() { controlCenter.show("audio", volumeButton) }
                 function network() { controlCenter.show("network", networkButton) }

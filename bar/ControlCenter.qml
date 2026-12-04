@@ -18,6 +18,7 @@ AttachedPanel {
         { id: "network", icon: Icons.wifiHigh, title: "ネットワーク" },
         { id: "battery", icon: Icons.batteryHigh, title: "バッテリー" },
         { id: "calendar", icon: Icons.calendar, title: "カレンダー" },
+        { id: "weather", icon: Icons.cloudSun, title: "天気" },
         { id: "theme", icon: Icons.palette, title: "テーマ" }
     ]
 
@@ -124,6 +125,15 @@ AttachedPanel {
 
         BatteryPage {
             visible: center.page === "battery"
+            active: center.visible && visible
+            x: rail.x + rail.width + 12
+            y: 56
+            width: parent.width - x - 12
+            height: parent.height - y - 12
+        }
+
+        WeatherPage {
+            visible: center.page === "weather"
             active: center.visible && visible
             x: rail.x + rail.width + 12
             y: 56
